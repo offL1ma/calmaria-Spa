@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="/assets/icon.png" type="img/png">
+    <title>Calmaria Spa</title>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <img src="./assets/logo.png" alt="logo">
+            <span class="line"></span>
+            <ul>
+                <li><a href="#nosso-espaco">Our space</a></li>
+                <li><a href="#servico">Services</a></li>
+                <li><a href="#contatos">Contact</a></li>
+            </ul>
+        </nav>
+        <section id="home">
+
+            <div class="text-inner">
+                <h1>Welcome to your refuge of peace and well-being</h1>
+                <button class="btn-main" onclick="window.location.href='#contatos'">I want to relax</button>
+            </div>
+            <img class="img-home" src="./assets/home-image.png" alt="">
+
+        </section>
+    </header>
+    <section id="nosso-espaco">
+        <div class="details-inner">
+            <img src="./assets/espaco-1.png" alt="">
+            <div class="espaco-textos">
+                <p class="title">Technology and nature enhancing your relaxation</p>
+                <p class="infos">We offer state-of-the-art equipment, certified products, and a team of highly qualified professionals to relieve your stress and help you on your journey toward balance and tranquility.</p>
+                <object data="./assets/separador-direita.svg" type="image/svg+xml"></object>
+            </div>
+        </div>
+        <div class="details-inner">
+            <div class="espaco-textos">
+                <p class="title">Taking your well-being to a new level</p>
+                <p class="infos">At Calmaria Spa, every visit is a rejuvenating journey toward more serenity and energy! Regardless of your routine, we will help you find your own personal paradise.</p>
+                <object data="./assets/separador-esquerda.svg" type="image/svg+xml"></object>
+            </div>
+            <img src="./assets/espaco-2.png" alt="">
+            <img src="./assets/espaco-3.png" alt="">
+        </div>
+    </section>
+    <section id="servico">
+        <div class="cards">
+            <div class="card">
+                <img src="./assets/icon-massagem.png" alt="">
+                <p class="title">Massages</p>
+                <img src="./assets/Soft Star.png" alt="">
+                <div class="text-details">Relaxing, therapeutic, sports massages, and lymphatic drainage. Count on our specialized therapists to relieve your tensions, treat pain, and reduce fluid retention through this ancient and effective technique for the human body.</div>
+            </div>
+            <div class="card">
+                <img src="./assets/icon-tratamentos.png" alt="">
+                <p class="title">Body Treatments</p>
+                <img src="./assets/Soft Star.png" alt="">
+                <div class="text-details">We treat your skin gently with smooth body exfoliation, deep body and facial hydration, and facial cleansing. You can also enjoy revitalizing salt baths.</div>
+            </div>
+            <div class="card">
+                <img src="./assets/icon-dias-especiais.png" alt="">
+                <p class="title">Special Days</p>
+                <img src="./assets/Soft Star.png" alt="">
+                <div class="text-details">Carefully crafted packages, from the "Revitalizing Day" with massages and facial treatments to the "Serenity Day" with therapeutic baths and meditation. Treat yourself to moments of peaceful escape.</div>
+            </div>
+        </div>
+    </section>
+    <section id="descontos">
+        <img src="./assets/mandala-esquerda.png" alt="">
+        <div class="form-inscricao">
+            <h4 class="title">Sign up to get discounts!</h4>
+            <p>Register your email to receive discounts and news about our space and services.</p>
+            <div class="input-btn">
+                <input type="email">
+                <button type="submit">Subscribe</button>
+            </div>
+        </div>
+        <img src="./assets/mandala-direita.png" alt="">
+    </section>
+    <section id="contatos">
+        <div class="imgs-contatos">
+            <img src="./assets/contato-img-1.png" alt="">
+            <img src="./assets/contato-img-2.png" alt="">
+            <img src="./assets/contato-img-3.png" alt="">
+        </div>
+        <div class="form-contato">
+            <div class="texts">
+                <p class="title">Get in touch</p>
+                <p class="infos">Book your appointment, ask questions, or share suggestions — our channel is open for you!</p>
+            </div>
+            <div class="inputs">
+                <label for="nome">Name</label>
+                <input type="text" id="nome" placeholder="Enter your full name">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+                <label for="telefone">Phone</label>
+                <input type="text" id="telefone" placeholder="(XX) XXXXX-XXXX">
+                <label for="mensagem">Message</label>
+                <input type="text" id="mensagem" placeholder="Write your message"></input>
+            </div>
+            <button>Send</button>
+        </div>
+    </section>
+    <footer>
+        <small>Developed by Taís Lima(off_l1ma). Fictional project with no commercial purposes.</small>
+    </footer>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('#servico .cards .card');
+
+    // stagger: pequeno atraso crescente para cada card
+    cards.forEach((el, i) => {
+      el.style.transitionDelay = `${130 + i * 140}ms`;
+    });
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible'); // ativa a transição
+        //   obs.unobserve(entry.target);              // anima só na primeira vez
+        }
+      });
+    }, { threshold: 0.2 }); // 20% visível já conta
+
+    cards.forEach(card => observer.observe(card));
+  });
+</script>
+</body>
+
+
+
+</html>

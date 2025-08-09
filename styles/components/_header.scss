@@ -1,0 +1,86 @@
+@import '../abstract/variables';
+// Header 
+
+header {
+    background: $green-gradient;
+    padding: 1rem;
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        row-gap: 1rem;
+        margin: 1rem;
+        img {
+            width: 270px;
+            height: 88px;
+        }
+
+        .line {
+            width: 80%;
+            border-bottom: 1px solid #000;
+        }
+
+        ul {
+            display: inline-flex;
+            list-style: none;
+
+            a {
+                color: $purple-dark;
+                margin: 0 1.5rem;
+                text-decoration: none;
+                font-size: 22px;
+                font-weight: 400;
+                line-height: 150%;
+                transition: transform 0.3s ease, letter-spacing 0.3s ease;
+
+                &:hover {
+                font-weight: 600;       // ainda troca instantâneo
+                transform: scale(1.05); // cresce levemente
+                letter-spacing: 0.5px;  // espaça um pouco as letras faz a transição ficar mais suave
+                }
+            }
+        }
+    }
+
+    #home {
+        width: 1040px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .text-inner {
+            width: 464px;
+            h1 {
+                font-size: 42px;
+                color: $purple-dark;
+                margin-bottom: 2rem;
+                font-family: $font-krona;
+            }
+            .btn-main{
+                width: 280px;
+                height: 66px;
+                color: #fff;
+                border: none;
+                outline: none;
+                border-radius: 66px;
+                background: $purple-vibrant;
+                font-size: 1.3rem;
+                transition: transform 0.3s ease, background-color 0.3s ease, font-size 0.3s ease; 
+
+                &:hover{
+                    transform: scale(1.1); /* aumenta 10% */
+                    background-color: #0037ff;
+                    font-size: 1.5rem;
+
+                    cursor: pointer;
+                }
+            }
+        }
+
+        .img-home {
+            width: 474px;
+        }
+
+    }
+}

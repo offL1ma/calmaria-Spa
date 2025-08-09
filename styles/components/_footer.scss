@@ -1,0 +1,7 @@
+@import '../abstract/variables';
+@import '../abstract/mixins';
+footer{
+    background: $green-calming;
+    padding: 2rem;
+    text-align: center;
+}
